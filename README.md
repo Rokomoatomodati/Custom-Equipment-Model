@@ -1,108 +1,101 @@
-# CEM - Custom Equipment Model
+Custom Equipment Model (CEM)
 
-**A framework for mod developers to add custom 3D equipment models to
-The Planet Crafter.**
+Custom Equipment Model (CEM) is a framework for adding custom visual models to equipment items in The Planet Crafter.
 
-CEM (Custom Equipment Model) is a modding framework designed to allow
-developers to add custom visual equipment models to player characters in
-*The Planet Crafter*.
+What is CEM?
 
-It provides the foundation for displaying custom equipment models
-attached to player character rigs, extending the game's equipment
-customization capabilities beyond its built-in systems.
+Normally, equipment items added by mods cannot change their appearance when equipped.
 
-CEM also provides multiplayer synchronization support, allowing players
-with compatible mods installed to see each other's custom equipment
-models.
+CEM solves this limitation by allowing mod developers to assign custom 3D models to their equipment items.
 
-> **Note:** CEM is a framework for mod developers. It does not add any
-> equipment or visual content by itself. Compatible mods are required to
-> make use of its functionality.
+Instead of implementing complicated equipment appearance systems themselves, developers can let CEM handle:
 
-------------------------------------------------------------------------
+Custom equipment model attachment and management.
+Multiplayer synchronization.
+Individual player model management.
 
-## Features
+This allows mod developers to focus on creating their own equipment and content without having to implement these systems from scratch.
 
--   **Custom Equipment Models**\
-    Enables compatible mods to display custom 3D equipment models on
-    player characters.
+Features
+Add custom 3D models to modded equipment.
+Customize equipment model position, rotation, and scale.
+Choose the body part where the model is attached.
+Support for first-person and third-person models.
+Multiplayer synchronization.
+Automatic equipment model management through CEM.
+How to Use CEM
+1. Add CEM as a Reference
 
--   **Player Model Attachment**\
-    Attaches custom equipment models to player character rigs so that
-    they follow the player's movements.
+Add the CEM DLL as a reference in your Visual Studio project.
 
--   **First-Person and Third-Person Support**\
-    Supports custom equipment model display on both player perspectives.
+2. Import the CEM Namespace
 
--   **Multiplayer Synchronization**\
-    Synchronizes equipment visibility between players using compatible
-    mods.
+Add the following line to your C# source file:
 
--   **Mod Integration**\
-    Designed as a reusable framework that other mods can integrate with.
+csharp
+using CEM;
 
-------------------------------------------------------------------------
+3. Attach a Custom Equipment Model
 
-## Installation
+When registering your equipment item, call CEM.Plugin.Attach() with an EquipmentData instance.
 
-### Requirements
+csharp
+CEM.Plugin.Attach(new EquipmentData(
+    equipmentId,
+    modelId,
+    associatedGameObject,
+    bodyType,
+    playerModelType,
+    position,
+    rotation,
+    size
+));
 
--   [BepInEx](https://github.com/BepInEx/BepInEx)
--   A compatible mod that uses CEM.
+EquipmentData Parameters
+Parameter	Description
+equipmentId	ID of the equipment item.
+modelId	ID of the custom model.
+associatedGameObject	GameObject (Prefab) representing the custom equipment model.
+bodyType	Body part where the model will be attached. (BodyType)
+playerModelType	Specifies whether the model is used in first-person or third-person view. (PlayerModelType)
+position	Local position of the model.
+rotation	Rotation of the model.
+size	Scale of the model.
+Example Mod
 
-### Steps
+For a complete implementation example, see the ExampleMod source code:
 
-1.  Install BepInEx.
-2.  Download the latest release of CEM.
-3.  Extract the downloaded archive.
-4.  Place `CEM.dll` into your `BepInEx/plugins` folder.
-5.  Launch *The Planet Crafter*.
+ExampleMod/Class1.cs
 
-------------------------------------------------------------------------
+Installation
+Download CEM.
+Place the CEM DLL into your BepInEx/plugins folder.
+Launch The Planet Crafter.
 
-## For Mod Developers
+If you are developing a mod that uses CEM, you must also add the CEM DLL as a reference to your Visual Studio project.
 
-CEM is intended to be used as a framework by other mod developers.
+Requirements
+BepInEx
+Custom Equipment Model (CEM)
+Permissions and Usage
 
-Compatible mods can use CEM to add custom equipment models to player
-characters without having to implement the entire equipment model
-display system themselves.
+Integration and incorporation of CEM into other mods are fully permitted, provided that proper credit is given to the original author.
 
-For integration details and implementation examples, refer to the source
-code and documentation in this repository.
+However, the following actions are prohibited without explicit permission:
 
-------------------------------------------------------------------------
+Unauthorized reproduction or redistribution of CEM assets.
+Unauthorized commercial sale.
+Unauthorized modification and redistribution.
+Any other unauthorized use outside the permitted integration and incorporation.
 
-## Multiplayer
+For permissions beyond the scope described above, please contact the author.
 
-CEM supports multiplayer synchronization.
+Source Code
 
-To display custom equipment models correctly, all participating players
-must have CEM and the corresponding compatible equipment mod installed.
+GitHub Repository:
 
-------------------------------------------------------------------------
+https://github.com/Rokomoatomodati/Custom-Equipment-Model
 
-## Compatibility
+Credits
 
--   **Game:** The Planet Crafter
--   **Mod Loader:** BepInEx
--   **Framework:** CEM (Custom Equipment Model)
-
-------------------------------------------------------------------------
-
-## Credits
-
-Developed by Rokomoa.
-
-------------------------------------------------------------------------
-
-## License and Usage
-
-CEM is intended to be reusable by other mod developers.
-
-Please provide appropriate credit when using or integrating CEM into
-your projects.
-
-The usage of CEM does not grant permission to redistribute or reuse
-other assets from projects created by the author, including models,
-textures, and other original assets.
+Created by Rokomoa.
