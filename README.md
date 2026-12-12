@@ -1,101 +1,109 @@
-Custom Equipment Model (CEM)
 
-Custom Equipment Model (CEM) is a framework for adding custom visual models to equipment items in The Planet Crafter.
+# Custom Equipment Model (CEM)
 
-What is CEM?
+## CEMとは？
 
-Normally, equipment items added by mods cannot change their appearance when equipped.
+CEM（Custom Equipment Model）は、Modで追加した装備品に専用の3Dモデルを設定できるフレームワークです。
 
-CEM solves this limitation by allowing mod developers to assign custom 3D models to their equipment items.
+従来、Modで追加した装備品は、装備してもプレイヤーキャラクターの見た目を変更することができませんでした。
 
-Instead of implementing complicated equipment appearance systems themselves, developers can let CEM handle:
+CEMを使用することで、この問題を解決できます。
 
-Custom equipment model attachment and management.
-Multiplayer synchronization.
-Individual player model management.
+## CEMでできること
 
-This allows mod developers to focus on creating their own equipment and content without having to implement these systems from scratch.
+CEMを導入すると、以下の機能を利用できます。
 
-Features
-Add custom 3D models to modded equipment.
-Customize equipment model position, rotation, and scale.
-Choose the body part where the model is attached.
-Support for first-person and third-person models.
-Multiplayer synchronization.
-Automatic equipment model management through CEM.
-How to Use CEM
-1. Add CEM as a Reference
+- Modで追加した装備品に専用の3Dモデルを設定
+- 装備品ごとにモデルを管理
+- プレイヤーの装備状態に応じたモデルの表示
+- オンラインマルチプレイヤーでのモデル同期
+- プレイヤーごとのモデル管理
 
-Add the CEM DLL as a reference in your Visual Studio project.
+複雑なモデル管理やオンライン同期の仕組みを各Modに実装する必要はありません。
 
-2. Import the CEM Namespace
+CEMにそれらの処理を任せることで、Mod作者は装備品そのものの開発に集中できます。
 
-Add the following line to your C# source file:
+## 導入方法
 
-csharp
+### 必要なもの
+
+- BepInEx
+- Custom Equipment Model (CEM)
+
+### インストール
+
+1. CEMをダウンロードします。
+2. ダウンロードしたCEMのDLLファイルをゲームの `BepInEx/plugins` フォルダに配置します。
+3. ゲームを起動します。
+
+これでCEMを利用できるようになります。
+
+## 開発者向け情報
+
+### CEMの使用方法
+
+Visual StudioでModのプロジェクトを開き、CEMのDLLを参照に追加します。
+
+その後、ソースコードに以下を記述します。
+
+```csharp
 using CEM;
+```
 
-3. Attach a Custom Equipment Model
+装備品を登録する際に、以下の処理を追加することでモデルを設定できます。
 
-When registering your equipment item, call CEM.Plugin.Attach() with an EquipmentData instance.
+```csharp
+CEM.Plugin.Attach(
+    new EquipmentData(
+        装備品のid,
+        モデルのid,
+        associatedGameObject,
+        装着部分,
+        PlayerModelType,
+        Position,
+        Rotation,
+        Size
+    )
+);
+```
 
-csharp
-CEM.Plugin.Attach(new EquipmentData(
-    equipmentId,
-    modelId,
-    associatedGameObject,
-    bodyType,
-    playerModelType,
-    position,
-    rotation,
-    size
-));
+### EquipmentDataの各引数
 
-EquipmentData Parameters
-Parameter	Description
-equipmentId	ID of the equipment item.
-modelId	ID of the custom model.
-associatedGameObject	GameObject (Prefab) representing the custom equipment model.
-bodyType	Body part where the model will be attached. (BodyType)
-playerModelType	Specifies whether the model is used in first-person or third-person view. (PlayerModelType)
-position	Local position of the model.
-rotation	Rotation of the model.
-size	Scale of the model.
-Example Mod
+| 引数 | 説明 |
+|---|---|
+| 装備品のid | モデルを関連付ける装備品のID |
+| モデルのid | CEMで管理するモデルのID |
+| associatedGameObject | 表示する3DモデルのGameObject |
+| 装着部分 | モデルを装着する身体の部位（BodyType型） |
+| PlayerModelType | 一人称視点または三人称視点の指定 |
+| Position | モデルの位置 |
+| Rotation | モデルの回転 |
+| Size | モデルのサイズ |
 
-For a complete implementation example, see the ExampleMod source code:
+`associatedGameObject` には、表示する3DモデルのGameObjectを指定します。
 
-ExampleMod/Class1.cs
+### サンプルコード
 
-Installation
-Download CEM.
-Place the CEM DLL into your BepInEx/plugins folder.
-Launch The Planet Crafter.
+実際のCEMの使用例は、以下のExampleModを参照してください。
 
-If you are developing a mod that uses CEM, you must also add the CEM DLL as a reference to your Visual Studio project.
+[ExampleMod - Class1.cs](https://github.com/Rokomoatomodati/Custom-Equipment-Model/blob/main/ExampleMod/Class1.cs)
 
-Requirements
-BepInEx
-Custom Equipment Model (CEM)
-Permissions and Usage
+## ライセンスと利用許可
 
-Integration and incorporation of CEM into other mods are fully permitted, provided that proper credit is given to the original author.
+CEMについては、クレジットを適切に記載していただければ、他のModへの組み込み・連携・利用を全面的に許可します。
 
-However, the following actions are prohibited without explicit permission:
+ただし、CEM以外の本Modに含まれるアセットについては、作者の明示的な許可なく以下の行為を禁止します。
 
-Unauthorized reproduction or redistribution of CEM assets.
-Unauthorized commercial sale.
-Unauthorized modification and redistribution.
-Any other unauthorized use outside the permitted integration and incorporation.
+- 無断転載・再配布
+- 無断流用・転用
+- 他のModへの無断組み込み
+- 改変した状態での再配布
+- その他、作者の許可を得ていない一切の利用
 
-For permissions beyond the scope described above, please contact the author.
+個別に明示的な許可を得た場合は、その許可の範囲内で利用できます。
 
-Source Code
+## ソースコード
 
-GitHub Repository:
+GitHub:
 
 https://github.com/Rokomoatomodati/Custom-Equipment-Model
-
-Credits
-
-Created by Rokomoa.
