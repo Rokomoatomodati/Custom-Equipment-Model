@@ -28,14 +28,14 @@ namespace Planet_Crafter_Add_Custom_Visual_Equipments
             List<GroupDataItem> listGDI = new List<GroupDataItem>();
 
             //PulsarArmor
-            GroupDataItem GDI5 = Instantiate(___groupsData.Find((GroupData data) => data.id == "PulsarQuartz")) as GroupDataItem;
+            GroupDataItem GDI = Instantiate(___groupsData.Find((GroupData data) => data.id == "PulsarQuartz")) as GroupDataItem;
 
-            GDI5.id = "PulsarArmor";
-            GDI5.name = "PulsarArmor";
-            GDI5.itemCategory = DataConfig.ItemCategory.Equipment;
-            GDI5.equipableType = (DataConfig.EquipableType)102;
-            GDI5.recipeIngredients = new List<GroupDataItem>() { };
-            GDI5.craftableInList = new List<DataConfig.CraftableIn> { DataConfig.CraftableIn.CraftBioLab };
+            GDI.id = "PulsarArmor";
+            GDI.name = "PulsarArmor";
+            GDI.itemCategory = DataConfig.ItemCategory.Equipment;
+            GDI.equipableType = (DataConfig.EquipableType)102;
+            GDI.recipeIngredients = new List<GroupDataItem>() { };
+            GDI.craftableInList = new List<DataConfig.CraftableIn> { DataConfig.CraftableIn.CraftBioLab };
 
             foreach (BodyType body in System.Enum.GetValues(typeof(BodyType)))
             {
@@ -71,9 +71,9 @@ namespace Planet_Crafter_Add_Custom_Visual_Equipments
                     scale = new Vector3(0.0075f, 0.015f, 0.015f);
 
                 CEM.Plugin.Attach(
-                    new EquipmentData(GDI5.id,
-                    GDI5.id + "_" + body.ToString(),
-                    GDI5.associatedGameObject, body,
+                    new EquipmentData(GDI.id,
+                    GDI.id + "_" + body.ToString(),
+                    GDI.associatedGameObject, body,
                     PlayerModelType.ThirdPerson,
                     new Vector3(0f, 0f, 0),
                     Quaternion.Euler(0, 90, 90),
@@ -81,7 +81,7 @@ namespace Planet_Crafter_Add_Custom_Visual_Equipments
                 );
             }
 
-            listGDI.Add(GDI5);
+            listGDI.Add(GDI);
 
             return listGDI;
         }
