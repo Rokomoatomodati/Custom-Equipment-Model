@@ -103,9 +103,3 @@ The following actions are prohibited without explicit permission from the author
 - Any other unauthorized use.
 
 Exceptions may be granted through explicit, individual permission from the author.
-
-## Source Code
-
-GitHub Repository:
-
-https://github.com/Rokomoatomodati/Custom-Equipment-Model
